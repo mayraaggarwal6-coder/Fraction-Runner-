@@ -1,0 +1,1145 @@
+/* =====================================================
+   FRACTION RUNNER
+   FINAL STYLE.CSS
+   PART 1
+===================================================== */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    overflow:hidden;
+
+    background:#87CEEB;
+
+}
+
+/* ---------- GAME ---------- */
+
+#game{
+
+    width:100vw;
+
+    height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* ---------- SKY ---------- */
+
+#sky{
+
+    position:absolute;
+
+    width:100%;
+
+    height:65%;
+
+    background:linear-gradient(
+
+        #87CEEB,
+
+        #BDEBFF
+
+    );
+
+}
+
+/* ---------- CLOUDS ---------- */
+
+.cloud{
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50px;
+
+    opacity:.9;
+
+}
+
+.cloud::before{
+
+    content:"";
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+}
+
+.cloud::after{
+
+    content:"";
+
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+}
+
+.cloud1{
+
+    width:120px;
+
+    height:45px;
+
+    left:-150px;
+
+    top:60px;
+
+    animation:cloudMove 40s linear infinite;
+
+}
+
+.cloud1::before{
+
+    width:55px;
+
+    height:55px;
+
+    left:15px;
+
+    top:-20px;
+
+}
+
+.cloud1::after{
+
+    width:45px;
+
+    height:45px;
+
+    right:15px;
+
+    top:-10px;
+
+}
+
+.cloud2{
+
+    width:150px;
+
+    height:50px;
+
+    left:-200px;
+
+    top:170px;
+
+    animation:cloudMove 55s linear infinite;
+
+}
+
+.cloud2::before{
+
+    width:60px;
+
+    height:60px;
+
+    left:20px;
+
+    top:-25px;
+
+}
+
+.cloud2::after{
+
+    width:50px;
+
+    height:50px;
+
+    right:20px;
+
+    top:-15px;
+
+}
+
+.cloud3{
+
+    width:100px;
+
+    height:40px;
+
+    left:-120px;
+
+    top:280px;
+
+    animation:cloudMove 35s linear infinite;
+
+}
+
+.cloud3::before{
+
+    width:45px;
+
+    height:45px;
+
+    left:15px;
+
+    top:-15px;
+
+}
+
+.cloud3::after{
+
+    width:35px;
+
+    height:35px;
+
+    right:15px;
+
+    top:-8px;
+
+}
+
+/* ---------- GRASS ---------- */
+
+#grassLeft{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:calc(50% - 210px);
+
+    height:35%;
+
+    background:#3FAE2A;
+
+}
+
+#grassRight{
+
+    position:absolute;
+
+    right:0;
+
+    bottom:0;
+
+    width:calc(50% - 210px);
+
+    height:35%;
+
+    background:#3FAE2A;
+
+}
+
+/* ---------- ROAD ---------- */
+
+#road{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:420px;
+
+    height:100%;
+
+    background:#555;
+
+    border-left:12px solid #999;
+
+    border-right:12px solid #999;
+
+    overflow:hidden;
+
+}
+
+/* ---------- LANE LINES ---------- */
+
+.lane{
+
+    position:absolute;
+
+    width:8px;
+
+    height:100%;
+
+    background:
+
+    repeating-linear-gradient(
+
+        white 0px,
+
+        white 45px,
+
+        transparent 45px,
+
+        transparent 90px
+
+    );
+
+    animation:roadMove .45s linear infinite;
+
+}
+
+.line1{
+
+    left:33.33%;
+
+}
+
+.line2{
+
+    left:66.66%;
+
+}
+
+/* ---------- PLAYER ---------- */
+
+#player{
+
+    position:absolute;
+
+    bottom:70px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:70px;
+
+    height:70px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:54px;
+
+    z-index:20;
+
+    transition:left .18s;
+
+    animation:run .4s infinite alternate;
+
+}
+
+/* ---------- COINS ---------- */
+
+.coin{
+
+    position:absolute;
+
+    width:42px;
+
+    height:42px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+    border-radius:50%;
+
+    animation:coinSpin .8s linear infinite;
+
+    filter:drop-shadow(0 0 12px gold);
+
+}
+
+/* ---------- OBSTACLES ---------- */
+
+.obstacle{
+
+    position:absolute;
+
+    width:65px;
+
+    height:65px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    border-radius:12px;
+
+    background:#ff5a5a;
+
+    box-shadow:0 0 15px red;
+
+}
+
+/* ---------- HUD ---------- */
+
+#hud{
+
+    position:absolute;
+
+    top:15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:92%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    z-index:100;
+
+}
+
+.hudBox{
+
+    background:white;
+
+    padding:12px 20px;
+
+    border-radius:14px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.25);
+
+}/* =====================================================
+   FRACTION RUNNER
+   FINAL STYLE.CSS
+   PART 2A
+===================================================== */
+
+/* ---------- QUIZ OVERLAY ---------- */
+
+#quizOverlay{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.75);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:500;
+
+}
+
+#quizBox{
+
+    width:650px;
+
+    max-width:92%;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+
+    animation:popup .35s ease;
+
+}
+
+#quizBox h2{
+
+    color:#1E88E5;
+
+    margin-bottom:20px;
+
+    font-size:32px;
+
+}
+
+#timer{
+
+    width:80px;
+
+    height:80px;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+    border-radius:50%;
+
+    background:#ff5252;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+}
+
+#questionText{
+
+    font-size:25px;
+
+    margin-bottom:25px;
+
+    color:#333;
+
+    line-height:1.4;
+
+}
+
+#answers{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:18px;
+
+}
+
+.answerBtn{
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#43A047;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.answerBtn:hover{
+
+    transform:scale(1.05);
+
+    background:#2E7D32;
+
+}
+
+/* ---------- GAME OVER ---------- */
+
+#gameOver{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.82);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:600;
+
+}
+
+.gameOverBox{
+
+    width:500px;
+
+    max-width:92%;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    animation:popup .35s ease;
+
+}
+
+.gameOverBox h1{
+
+    color:#E53935;
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+}
+
+.gameOverBox h2{
+
+    color:#1976D2;
+
+    margin-bottom:15px;
+
+}
+
+.gameOverBox p{
+
+    font-size:22px;
+
+    color:#444;
+
+    margin-top:10px;
+
+}
+
+#restartBtn{
+
+    margin-top:25px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2196F3;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#restartBtn:hover{
+
+    background:#1565C0;
+
+    transform:scale(1.06);
+
+}
+
+/* ---------- LOADING ---------- */
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#4FC3F7;
+
+    color:white;
+
+    font-size:46px;
+
+    font-weight:bold;
+
+    z-index:1000;
+
+    animation:loadingFade 2s forwards;
+
+}
+
+/* ---------- HIDDEN ---------- */
+
+.hidden{
+
+    display:none !important;
+
+}/* =====================================================
+   FRACTION RUNNER
+   FINAL STYLE.CSS
+   PART 2B
+===================================================== */
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes roadMove{
+
+    from{
+
+        background-position-y:0;
+
+    }
+
+    to{
+
+        background-position-y:90px;
+
+    }
+
+}
+
+@keyframes coinSpin{
+
+    from{
+
+        transform:rotateY(0deg);
+
+    }
+
+    to{
+
+        transform:rotateY(360deg);
+
+    }
+
+}
+
+@keyframes run{
+
+    from{
+
+        transform:translateX(-50%) translateY(0);
+
+    }
+
+    to{
+
+        transform:translateX(-50%) translateY(-6px);
+
+    }
+
+}
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:translateX(calc(100vw + 300px));
+
+    }
+
+}
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.7);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes loadingFade{
+
+    0%{
+
+        opacity:1;
+
+    }
+
+    70%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        visibility:hidden;
+
+        pointer-events:none;
+
+    }
+
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:900px){
+
+    #road{
+
+        width:340px;
+
+    }
+
+    #grassLeft{
+
+        width:calc(50% - 170px);
+
+    }
+
+    #grassRight{
+
+        width:calc(50% - 170px);
+
+    }
+
+    #player{
+
+        font-size:48px;
+
+    }
+
+}
+
+@media(max-width:650px){
+
+    #road{
+
+        width:280px;
+
+    }
+
+    #grassLeft{
+
+        width:calc(50% - 140px);
+
+    }
+
+    #grassRight{
+
+        width:calc(50% - 140px);
+
+    }
+
+    #hud{
+
+        width:96%;
+
+        top:10px;
+
+        gap:8px;
+
+    }
+
+    .hudBox{
+
+        padding:10px 12px;
+
+        font-size:16px;
+
+    }
+
+    #quizBox{
+
+        padding:22px;
+
+    }
+
+    #quizBox h2{
+
+        font-size:24px;
+
+    }
+
+    #questionText{
+
+        font-size:20px;
+
+    }
+
+    #answers{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .answerBtn{
+
+        font-size:18px;
+
+        padding:14px;
+
+    }
+
+    #timer{
+
+        width:65px;
+
+        height:65px;
+
+        font-size:28px;
+
+    }
+
+    .gameOverBox{
+
+        padding:25px;
+
+    }
+
+    .gameOverBox h1{
+
+        font-size:34px;
+
+    }
+
+    #restartBtn{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:420px){
+
+    #player{
+
+        font-size:40px;
+
+        width:55px;
+
+        height:55px;
+
+    }
+
+    .coin{
+
+        width:34px;
+
+        height:34px;
+
+        font-size:24px;
+
+    }
+
+    .obstacle{
+
+        width:55px;
+
+        height:55px;
+
+        font-size:34px;
+
+    }
+
+    #loading{
+
+        font-size:34px;
+
+    }
+
+}
+/* ---------- GOLD COIN ---------- */
+
+.coin{
+
+    animation: coinSpin .7s linear infinite;
+
+}
+
+@keyframes coinSpin{
+
+    0%{
+
+        transform:rotateY(0deg) scale(1);
+
+    }
+
+    50%{
+
+        transform:rotateY(90deg) scale(.8);
+
+    }
+
+    100%{
+
+        transform:rotateY(180deg) scale(1);
+
+    }
+
+}
+#background{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:url("trees.png");
+
+    background-repeat:repeat-y;
+
+    background-size:cover;
+
+    z-index:-1;
+
+}
+/* ---------- START SCREEN ---------- */
+
+#startScreen{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(#87CEEB,#4CAF50);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+#startScreen h1{
+
+    font-size:60px;
+
+    color:white;
+
+    margin-bottom:15px;
+
+    text-shadow:3px 3px 8px black;
+
+}
+
+#startScreen h2{
+
+    color:white;
+
+    margin:5px;
+
+}
+
+#startScreen h3{
+
+    color:yellow;
+
+    font-size:30px;
+
+    margin-bottom:40px;
+
+}
+
+#startBtn{
+
+    padding:15px 45px;
+
+    font-size:24px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    background:gold;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+#startBtn:hover{
+
+    transform:scale(1.08);
+
+}
+/* ---------- COUNTDOWN ---------- */
+
+#countdown{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    font-size:120px;
+
+    font-weight:bold;
+
+    color:white;
+
+    text-shadow:0 0 25px black;
+
+    z-index:10000;
+
+}
+
+.hidden{
+
+    display:none;
+
+}

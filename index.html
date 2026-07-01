@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fraction Runner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    
+    <!-- Splash Screen -->
+
+<div id="startScreen">
+
+    <h1>FRACTION RUNNER</h1>
+
+    <h2>Created by</h2>
+
+    <h3>Mayra Aggarwal</h3>
+
+    <button id="startBtn">START GAME</button>
+
+    <div id="countdown" class="hidden"></div>
+
+</div>
+
+    <!-- ===============================
+            GAME HUD
+    ================================ -->
+
+    <div id="hud">
+
+        <div class="hudBox">
+            🪙 Coins:
+            <span id="coinCount">0</span>
+        </div>
+
+        <div class="hudBox">
+            🏃 Distance:
+            <span id="distanceCount">0</span> m
+        </div>
+
+        <div class="hudBox">
+            ❤️
+            <span id="heartCount">3</span>
+        </div>
+
+    </div>
+
+
+    <!-- ===============================
+              GAME AREA
+    ================================ -->
+
+    <div id="game">
+
+        <!-- Sky -->
+
+        <div id="sky">
+
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+
+        </div>
+
+        <!-- Grass -->
+
+        <div id="grassLeft"></div>
+        <div id="grassRight"></div>
+        <div id="background"></div>
+
+        <!-- Road -->
+
+        <div id="road">
+
+            <div class="lane line1"></div>
+            <div class="lane line2"></div>
+
+            <!-- Player -->
+
+            <div id="player">
+
+                🏃
+
+            </div>
+
+            <!-- Coins and Obstacles
+                 are created using JavaScript -->
+
+        </div>
+
+    </div>
+
+
+    <!-- ===============================
+            QUIZ POPUP
+    ================================ -->
+
+    <div id="quizOverlay" class="hidden">
+
+        <div id="quizBox">
+
+            <h2>
+
+                🧮 Fraction Challenge
+
+            </h2>
+
+            <div id="timer">
+
+                15
+
+            </div>
+
+            <p id="questionText">
+
+                Question
+
+            </p>
+
+            <div id="answers">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===============================
+            GAME OVER
+    ================================ -->
+
+    <div id="gameOver"
+         class="hidden">
+
+        <div class="gameOverBox">
+
+            <h1>
+
+                GAME OVER
+
+            </h1>
+
+            <h2>
+
+                Great Job!
+
+            </h2>
+
+            <br>
+
+            <p>
+
+                Coins Collected
+
+            </p>
+
+            <h2 id="finalCoins">
+
+                0
+
+            </h2>
+
+            <br>
+
+            <p>
+
+                Distance Travelled
+
+            </p>
+
+            <h2 id="finalDistance">
+
+                0 m
+
+            </h2>
+
+            <br>
+
+            <button id="restartBtn">
+
+                🔄 Play Again
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===============================
+          LOADING SCREEN
+    ================================ -->
+
+    <div id="loading">
+
+        Fraction Runner
+
+    </div>
+
+
+    <!-- ===============================
+            JAVASCRIPT FILES
+    ================================ -->
+
+    <script src="questions.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
